@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Premium - Seu Estilo, Nossa Arte</title>
+    <meta name="description" content="Corte perfeito, sempre! A melhor barbearia com serviços premium de corte, barba e tratamentos masculinos.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#DC2626',
+                        'primary-dark': '#B91C1C',
+                        'primary-light': '#EF4444',
+                        'bg-dark': '#0A0A0A',
+                        'bg-darker': '#050505',
+                        'bg-card': '#141414',
+                        'bg-card-hover': '#1A1A1A',
+                        'text-secondary': '#A3A3A3',
+                        'text-muted': '#737373',
+                        'border-dark': '#262626',
+                        'border-light': '#404040'
+                    },
+                    fontFamily: {
+                        'primary': ['Outfit', 'sans-serif'],
+                        'display': ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce-marker {
+            0%, 100% {
+                transform: translate(-50%, -50%) translateY(0);
+            }
+            50% {
+                transform: translate(-50%, -50%) translateY(-10px);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 1s ease;
+        }
+
+        .animate-bounce-marker {
+            animation: bounce-marker 2s infinite;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #DC2626, #EF4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.95) 0%, rgba(20, 20, 20, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1920&h=1080&fit=crop') center/cover;
+            background-attachment: fixed;
+        }
+
+        .hero-overlay {
+            background: radial-gradient(circle at 30% 50%, rgba(220, 38, 38, 0.1) 0%, transparent 50%);
+        }
+    </style>
+</head>
+<body class="font-primary bg-bg-dark text-white overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="navbar fixed top-0 left-0 right-0 z-[1000] bg-bg-dark/95 backdrop-blur-md border-b border-border-dark transition-all duration-300">
+        <div class="max-w-[1400px] mx-auto px-8">
+            <div class="flex items-center justify-between py-6">
+                <div class="text-2xl font-extrabold tracking-wider text-gradient">BARBEARIA</div>
+                <ul class="hidden md:flex list-none gap-12">
+                    <li><a href="#home" class="text-text-secondary hover:text-white font-medium transition-all duration-200 relative group">
+                        Início
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a></li>
+                    <li><a href="#services" class="text-text-secondary hover:text-white font-medium transition-all duration-200 relative group">
+                        Serviços
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a></li>
+                    <li><a href="#gallery" class="text-text-secondary hover:text-white font-medium transition-all duration-200 relative group">
+                        Galeria
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a></li>
+                    <li><a href="#testimonials" class="text-text-secondary hover:text-white font-medium transition-all duration-200 relative group">
+                        Depoimentos
+                        <span class="absolute -bottom-1 left-0 w-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a></li>
+                    <li><a href="#contact" class="text-text-secondary hover:text-white font-medium transition-all duration-200 relative group">
+                        Contato
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a></li>
+                </ul>
+                <button class="cta-button bg-primary text-white px-8 py-3.5 rounded-2xl font-semibold text-base cursor-pointer transition-all duration-300 relative overflow-hidden hover:bg-primary-dark hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(220,38,38,0.3)]">
+                    <span class="relative z-10">Agendar Horário</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero relative min-h-screen flex items-center pt-20 hero-bg">
+        <div class="absolute inset-0 hero-overlay"></div>
+        <div class="max-w-[1400px] mx-auto px-8 w-full">
+            <div class="relative z-[2] max-w-3xl animate-fade-in-up">
+                <h1 class="font-display text-5xl md:text-7xl lg:text-[5.5rem] font-black leading-tight mb-8 tracking-tight">
+                    Seu Estilo,<br>
+                    <span class="text-primary">nossa Arte.</span><br>
+                    Corte perfeito,<br>
+                    sempre!
+                </h1>
+                <p class="text-lg text-text-secondary mb-12 leading-relaxed">
+                    Mais do que um corte de cabelo, é a experiência e cuidado<br>
+                    que você merece.
+                </p>
+                <button class="hero-cta bg-primary text-white px-12 py-4 rounded-2xl font-semibold text-lg cursor-pointer transition-all duration-300 relative overflow-hidden hover:bg-primary-dark hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(220,38,38,0.3)]">
+                    <span class="relative z-10">Agende seu horário</span>
+                </button>
+            </div>
+            <div class="relative z-[2] grid grid-cols-1 md:grid-cols-3 gap-8 mt-24">
+                <div class="feature-card bg-bg-card/60 backdrop-blur-md border border-border-dark rounded-2xl p-8 transition-all duration-300 hover:bg-bg-card/80 hover:border-primary hover:-translate-y-1 hover:shadow-[0_4px_16px_rgba(0,0,0,0.4)]">
+                    <div class="text-5xl mb-4">✂️</div>
+                    <h3 class="text-xl font-bold mb-2">Profissionais qualificados</h3>
+                    <p class="text-text-secondary text-sm">Equipe experiente e dedicada</p>
+                </div>
+                <div class="feature-card bg-bg-card/60 backdrop-blur-md border border-border-dark rounded-2xl p-8 transition-all duration-300 hover:bg-bg-card/80 hover:border-primary hover:-translate-y-1 hover:shadow-[0_4px_16px_rgba(0,0,0,0.4)]">
+                    <div class="text-5xl mb-4">⭐</div>
+                    <h3 class="text-xl font-bold mb-2">Atendimento de primeira</h3>
+                    <p class="text-text-secondary text-sm">Seu conforto é nossa prioridade</p>
+                </div>
+                <div class="feature-card bg-bg-card/60 backdrop-blur-md border border-border-dark rounded-2xl p-8 transition-all duration-300 hover:bg-bg-card/80 hover:border-primary hover:-translate-y-1 hover:shadow-[0_4px_16px_rgba(0,0,0,0.4)]">
+                    <div class="text-5xl mb-4">🎯</div>
+                    <h3 class="text-xl font-bold mb-2">Resultados impecáveis</h3>
+                    <p class="text-text-secondary text-sm">Satisfação garantida sempre</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <section class="promo-banner bg-gradient-to-br from-primary-dark to-primary py-12 relative overflow-hidden">
+        <div class="absolute -top-1/2 -right-[10%] w-[500px] h-[500px] bg-gradient-radial from-white/10 to-transparent rounded-full"></div>
+        <div class="max-w-[1400px] mx-auto px-8">
+            <div class="relative z-[2] text-center">
+                <span class="inline-block bg-white/20 px-6 py-2 rounded-2xl text-sm font-semibold tracking-widest mb-6">ACESSE O</span>
+                <h2 class="font-display text-5xl md:text-7xl font-black leading-tight mb-4">
+                    JANEIRO<br>
+                    <span class="text-bg-dark">SEM FEVEREIRO</span>
+                </h2>
+                <p class="text-lg opacity-90">Promoções especiais todo mês</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services py-24 bg-bg-darker">
+        <div class="max-w-[1400px] mx-auto px-8">
+            <div class="text-center mb-24">
+                <span class="inline-block text-primary text-sm font-bold tracking-[3px] mb-6">SERVIÇOS</span>
+                <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-black leading-tight">Conheça os nossos serviços</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <div class="service-card bg-bg-card border border-border-dark rounded-2xl p-12 text-center transition-all duration-300 relative overflow-hidden hover:bg-bg-card-hover hover:border-primary hover:-translate-y-2 hover:shadow-[0_8px_32px_rgba(0,0,0,0.5)] group">
+                    <div class="absolute top-0 left-[-100%] w-full h-full bg-gradient-to-r from-transparent via-primary/10 to-transparent transition-all duration-500 group-hover:left-full"></div>
+                    <div class="text-5xl text-primary mb-6">
+                        <svg class="w-10 h-10 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 7h-9M14 17H5M17 3v18M10 7v10"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Corte Simples</h3>
+                    <p class="text-2xl font-extrabold text-primary">R$ 50</p>
+                </div>
+                <div class="service-card bg-bg-card border border-border-dark rounded-2xl p-12 text-center transition-all duration-300 relative overflow-hidden hover:bg-bg-card-hover hover:border-primary hover:-translate-y-2 hover:shadow-[0_8px_32px_rgba(0,0,0,0.5)] group">
+                    <div class="absolute top-0 left-[-100%] w-full h-full bg-gradient-to-r from-transparent via-primary/10 to-transparent transition-all duration-500 group-hover:left-full"></div>
+                    <div class="text-5xl text-primary mb-6">
+                        <svg class="w-10 h-10 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 1v6m0 6v6"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Barba Simples</h3>
+                    <p class="text-2xl font-extrabold text-primary">R$ 40</p>
+                </div>
+                <div class="service-card bg-bg-card border border-border-dark rounded-2xl p-12 text-center transition-all duration-300 relative overflow-hidden hover:bg-bg-card-hover hover:border-primary hover:-translate-y-2 hover:shadow-[0_8px_32px_rgba(0,0,0,0.5)] group">
+                    <div class="absolute top-0 left-[-100%] w-full h-full bg-gradient-to-r from-transparent via-primary/10 to-transparent transition-all duration-500 group-hover:left-full"></div>
+                    <div class="text-5xl text-primary mb-6">
+                        <svg class="w-10 h-10 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Pacote Luxo</h3>
+                    <p class="text-2xl font-extrabold text-primary">R$ 120</p>
+                </div>
+                <div class="service-card bg-bg-card border border-border-dark rounded-2xl p-12 text-center transition-all duration-300 relative overflow-hidden hover:bg-bg-card-hover hover:border-primary hover:-translate-y-2 hover:shadow-[0_8px_32px_rgba(0,0,0,0.5)] group">
+                    <div class="absolute top-0 left-[-100%] w-full h-full bg-gradient-to-r from-transparent via-primary/10 to-transparent transition-all duration-500 group-hover:left-full"></div>
+                    <div class="text-5xl text-primary mb-6">✂️</div>
+                    <h3 class="text-xl font-bold mb-4">Corte Degradê</h3>
+                    <p class="text-2xl font-extrabold text-primary">R$ 60</p>
+                </div>
+                <div class="service-card bg-bg-card border border-border-dark rounded-2xl p-12 text-center transition-all duration-300 relative overflow-hidden hover:bg-bg-card-hover hover:border-primary hover:-translate-y-2 hover:shadow-[0_8px_32px_rgba(0,0,0,0.5)] group">
+                    <div class="absolute top-0 left-[-100%] w-full h-full bg-gradient-to-r from-transparent via-primary/10 to-transparent transition-all duration-500 group-hover:left-full"></div>
+                    <div class="text-5xl text-primary mb-6">💈</div>
+                    <h3 class="text-xl font-bold mb-4">Platinado</h3>
+                    <p class="text-2xl font-extrabold text-primary">R$ 80</p>
+                </div>
+                <div class="service-card bg-bg-card border border-border-dark rounded-2xl p-12 text-center transition-all duration-300 relative overflow-hidden hover:bg-bg-card-hover hover:border-primary hover:-translate-y-2 hover:shadow-[0_8px_32px_rgba(0,0,0,0.5)] group">
+                    <div class="absolute top-0 left-[-100%] w-full h-full bg-gradient-to-r from-transparent via-primary/10 to-transparent transition-all duration-500 group-hover:left-full"></div>
+                    <div class="text-5xl text-primary mb-6">🎨</div>
+                    <h3 class="text-xl font-bold mb-4">Luzes/Mechas</h3>
+                    <p class="text-2xl font-extrabold text-primary">R$ 90</p>
+                </div>
+                <div class="service-card bg-bg-card border border-border-dark rounded-2xl p-12 text-center transition-all duration-300 relative overflow-hidden hover:bg-bg-card-hover hover:border-primary hover:-translate-y-2 hover:shadow-[0_8px_32px_rgba(0,0,0,0.5)] group">
+                    <div class="absolute top-0 left-[-100%] w-full h-full bg-gradient-to-r from-transparent via-primary/10 to-transparent transition-all duration-500 group-hover:left-full"></div>
+                    <div class="text-5xl text-primary mb-6">🧔</div>
+                    <h3 class="text-xl font-bold mb-4">Barba Completa</h3>
+                    <p class="text-2xl font-extrabold text-primary">R$ 55</p>
+                </div>
+                <div class="service-card bg-bg-card border border-border-dark rounded-2xl p-12 text-center transition-all duration-300 relative overflow-hidden hover:bg-bg-card-hover hover:border-primary hover:-translate-y-2 hover:shadow-[0_8px_32px_rgba(0,0,0,0.5)] group">
+                    <div class="absolute top-0 left-[-100%] w-full h-full bg-gradient-to-r from-transparent via-primary/10 to-transparent transition-all duration-500 group-hover:left-full"></div>
+                    <div class="text-5xl text-primary mb-6">👦</div>
+                    <h3 class="text-xl font-bold mb-4">Corte Infantil</h3>
+                    <p class="text-2xl font-extrabold text-primary">R$ 40</p>
+                </div>
+                <div class="service-card bg-bg-card border border-border-dark rounded-2xl p-12 text-center transition-all duration-300 relative overflow-hidden hover:bg-bg-card-hover hover:border-primary hover:-translate-y-2 hover:shadow-[0_8px_32px_rgba(0,0,0,0.5)] group">
+                    <div class="absolute top-0 left-[-100%] w-full h-full bg-gradient-to-r from-transparent via-primary/10 to-transparent transition-all duration-500 group-hover:left-full"></div>
+                    <div class="text-5xl text-primary mb-6">⚡</div>
+                    <h3 class="text-xl font-bold mb-4">Desenhos no cabelo</h3>
+                    <p class="text-2xl font-extrabold text-primary">R$ 25</p>
+                </div>
+            </div>
+            <div class="text-center mt-16">
+                <p class="text-text-secondary mb-8 text-lg">Não encontrou o que procura? Entre em contato e tire suas dúvidas</p>
+                <button class="cta-button bg-primary text-white px-8 py-3.5 rounded-2xl font-semibold text-base cursor-pointer transition-all duration-300 hover:bg-primary-dark hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(220,38,38,0.3)]">
+                    Falar no WhatsApp
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery py-24 bg-bg-dark">
+        <div class="max-w-[1400px] mx-auto px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="gallery-item relative overflow-hidden rounded-xl aspect-square cursor-pointer col-span-2 row-span-2">
+                    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&h=800&fit=crop" alt="Corte de cabelo masculino" class="w-full h-full object-cover transition-transform duration-[600ms] hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-8 opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <span class="bg-primary text-white px-4 py-2 rounded-lg font-semibold text-sm translate-y-5 transition-transform duration-300 hover:translate-y-0">Corte Premium</span>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-xl aspect-square cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=400&h=400&fit=crop" alt="Barba bem feita" class="w-full h-full object-cover transition-transform duration-[600ms] hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-8 opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <span class="bg-primary text-white px-4 py-2 rounded-lg font-semibold text-sm translate-y-5 transition-transform duration-300">Barba</span>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-xl aspect-square cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=400&h=400&fit=crop" alt="Degradê moderno" class="w-full h-full object-cover transition-transform duration-[600ms] hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-8 opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <span class="bg-primary text-white px-4 py-2 rounded-lg font-semibold text-sm translate-y-5 transition-transform duration-300">Degradê</span>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-xl aspect-square cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?w=400&h=400&fit=crop" alt="Produtos premium" class="w-full h-full object-cover transition-transform duration-[600ms] hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-8 opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <span class="bg-primary text-white px-4 py-2 rounded-lg font-semibold text-sm translate-y-5 transition-transform duration-300">Produtos</span>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-xl aspect-square cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&h=400&fit=crop" alt="Ambiente moderno" class="w-full h-full object-cover transition-transform duration-[600ms] hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-8 opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <span class="bg-primary text-white px-4 py-2 rounded-lg font-semibold text-sm translate-y-5 transition-transform duration-300">Ambiente</span>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-xl aspect-square cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=400&h=400&fit=crop" alt="Estilo clássico" class="w-full h-full object-cover transition-transform duration-[600ms] hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-8 opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <span class="bg-primary text-white px-4 py-2 rounded-lg font-semibold text-sm translate-y-5 transition-transform duration-300">Clássico</span>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-xl aspect-square cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1621607512214-68297480165e?w=400&h=400&fit=crop" alt="Corte moderno" class="w-full h-full object-cover transition-transform duration-[600ms] hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-8 opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <span class="bg-primary text-white px-4 py-2 rounded-lg font-semibold text-sm translate-y-5 transition-transform duration-300">Moderno</span>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-xl aspect-square cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1617897903246-719242758050?w=400&h=400&fit=crop" alt="Finalização" class="w-full h-full object-cover transition-transform duration-[600ms] hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-8 opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <span class="bg-primary text-white px-4 py-2 rounded-lg font-semibold text-sm translate-y-5 transition-transform duration-300">Finalização</span>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-xl aspect-square cursor-pointer col-span-2">
+                    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&h=400&fit=crop" alt="Ferramentas profissionais" class="w-full h-full object-cover transition-transform duration-[600ms] hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-8 opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <span class="bg-primary text-white px-4 py-2 rounded-lg font-semibold text-sm translate-y-5 transition-transform duration-300">Profissional</span>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-xl aspect-square cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1621607512214-68297480165e?w=400&h=400&fit=crop" alt="Detalhes" class="w-full h-full object-cover transition-transform duration-[600ms] hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-8 opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <span class="bg-primary text-white px-4 py-2 rounded-lg font-semibold text-sm translate-y-5 transition-transform duration-300">Detalhes</span>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-xl aspect-square cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=400&h=400&fit=crop" alt="Estilo" class="w-full h-full object-cover transition-transform duration-[600ms] hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-8 opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <span class="bg-primary text-white px-4 py-2 rounded-lg font-semibold text-sm translate-y-5 transition-transform duration-300">Estilo</span>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-xl aspect-square cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400&h=400&fit=crop" alt="Premium" class="w-full h-full object-cover transition-transform duration-[600ms] hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-8 opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <span class="bg-primary text-white px-4 py-2 rounded-lg font-semibold text-sm translate-y-5 transition-transform duration-300">Premium</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials py-24 bg-bg-darker">
+        <div class="max-w-[1400px] mx-auto px-8">
+            <div class="text-center mb-24">
+                <span class="inline-block text-primary text-sm font-bold tracking-[3px] mb-6">DEPOIMENTOS</span>
+                <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-black leading-tight">Veja alguns<br>depoimentos</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="testimonial-card bg-bg-card border border-border-dark rounded-2xl p-12 transition-all duration-300 hover:border-primary hover:-translate-y-1 hover:shadow-[0_4px_16px_rgba(0,0,0,0.4)]">
+                    <div class="text-2xl mb-6">⭐⭐⭐⭐⭐</div>
+                    <p class="text-text-secondary leading-relaxed mb-8 italic">
+                        "Excelente atendimento! Profissionais muito qualificados e ambiente super agradável. Sempre saio satisfeito com o resultado."
+                    </p>
+                    <div class="flex flex-col gap-1">
+                        <strong class="text-white font-bold">João Silva</strong>
+                        <span class="text-text-muted text-sm">Cliente há 2 anos</span>
+                    </div>
+                </div>
+                <div class="testimonial-card bg-bg-card border border-border-dark rounded-2xl p-12 transition-all duration-300 hover:border-primary hover:-translate-y-1 hover:shadow-[0_4px_16px_rgba(0,0,0,0.4)]">
+                    <div class="text-2xl mb-6">⭐⭐⭐⭐⭐</div>
+                    <p class="text-text-secondary leading-relaxed mb-8 italic">
+                        "Melhor barbearia da região! O cuidado com os detalhes e a atenção ao cliente fazem toda a diferença. Recomendo!"
+                    </p>
+                    <div class="flex flex-col gap-1">
+                        <strong class="text-white font-bold">Pedro Santos</strong>
+                        <span class="text-text-muted text-sm">Cliente há 1 ano</span>
+                    </div>
+                </div>
+                <div class="testimonial-card bg-bg-card border border-border-dark rounded-2xl p-12 transition-all duration-300 hover:border-primary hover:-translate-y-1 hover:shadow-[0_4px_16px_rgba(0,0,0,0.4)]">
+                    <div class="text-2xl mb-6">⭐⭐⭐⭐⭐</div>
+                    <p class="text-text-secondary leading-relaxed mb-8 italic">
+                        "Ambiente top, profissionais experientes e preço justo. Virei cliente fiel! Não troco por nenhuma outra."
+                    </p>
+                    <div class="flex flex-col gap-1">
+                        <strong class="text-white font-bold">Carlos Oliveira</strong>
+                        <span class="text-text-muted text-sm">Cliente há 3 anos</span>
+                    </div>
+                </div>
+                <div class="testimonial-card bg-bg-card border border-border-dark rounded-2xl p-12 transition-all duration-300 hover:border-primary hover:-translate-y-1 hover:shadow-[0_4px_16px_rgba(0,0,0,0.4)]">
+                    <div class="text-2xl mb-6">⭐⭐⭐⭐⭐</div>
+                    <p class="text-text-secondary leading-relaxed mb-8 italic">
+                        "Atendimento impecável do início ao fim. Os barbeiros são verdadeiros artistas. Sempre saio de lá me sentindo renovado!"
+                    </p>
+                    <div class="flex flex-col gap-1">
+                        <strong class="text-white font-bold">Rafael Costa</strong>
+                        <span class="text-text-muted text-sm">Cliente há 6 meses</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact py-24 bg-bg-dark">
+        <div class="max-w-[1400px] mx-auto px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="contact-map relative h-[600px] rounded-3xl overflow-hidden border border-border-dark">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.0977!2d-46.6333!3d-23.5505!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDMzJzAxLjgiUyA0NsKwMzcnNTkuOSJX!5e0!3m2!1spt-BR!2sbr!4v1234567890"
+                        width="100%"
+                        height="100%"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <div class="absolute top-1/2 left-1/2 text-5xl z-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.5)] animate-bounce-marker">📍</div>
+                </div>
+                <div class="contact-info">
+                    <h2 class="font-display text-3xl md:text-4xl font-black mb-6 leading-tight">Quer nos conhecer pessoalmente?</h2>
+                    <p class="text-text-secondary mb-12 leading-relaxed">
+                        Estamos localizados em um ponto estratégico da cidade,<br>
+                        com fácil acesso e estacionamento próximo.
+                    </p>
+
+                    <div class="flex flex-col gap-8 mb-12">
+                        <div class="contact-item">
+                            <h3 class="text-primary text-lg font-bold mb-2">Endereço</h3>
+                            <p class="text-text-secondary leading-relaxed">Rua Exemplo, 123 - Centro<br>São Paulo, SP - CEP 01234-567</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3 class="text-primary text-lg font-bold mb-2">Horário de Funcionamento</h3>
+                            <p class="text-text-secondary leading-relaxed">Segunda a Sexta: 9h às 20h<br>Sábado: 9h às 18h<br>Domingo: Fechado</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3 class="text-primary text-lg font-bold mb-2">Contato</h3>
+                            <p class="text-text-secondary leading-relaxed">📱 (11) 98765-4321<br>📧 contato@barbearia.com.br</p>
+                        </div>
+                    </div>
+
+                    <button class="cta-button bg-primary text-white px-8 py-3.5 rounded-2xl font-semibold text-base cursor-pointer transition-all duration-300 hover:bg-primary-dark hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(220,38,38,0.3)]">
+                        Agende seu horário
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-bg-darker border-t border-border-dark py-24 pb-8">
+        <div class="max-w-[1400px] mx-auto px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-16">
+                <div class="footer-section">
+                    <h3 class="text-2xl font-extrabold mb-6 text-gradient">BARBEARIA</h3>
+                    <p class="text-text-secondary leading-relaxed">Seu estilo, nossa arte.<br>Corte perfeito, sempre!</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="text-lg font-bold mb-6">Links Rápidos</h4>
+                    <ul class="list-none flex flex-col gap-4">
+                        <li><a href="#home" class="text-text-secondary hover:text-primary transition-colors duration-200">Início</a></li>
+                        <li><a href="#services" class="text-text-secondary hover:text-primary transition-colors duration-200">Serviços</a></li>
+                        <li><a href="#gallery" class="text-text-secondary hover:text-primary transition-colors duration-200">Galeria</a></li>
+                        <li><a href="#contact" class="text-text-secondary hover:text-primary transition-colors duration-200">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="text-lg font-bold mb-6">Contato</h4>
+                    <ul class="list-none flex flex-col gap-4">
+                        <li class="text-text-secondary">📱 (11) 98765-4321</li>
+                        <li class="text-text-secondary">📧 contato@barbearia.com.br</li>
+                        <li class="text-text-secondary">📍 Rua Exemplo, 123 - Centro</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="text-lg font-bold mb-6">Redes Sociais</h4>
+                    <div class="flex gap-6">
+                        <a href="#" class="social-link px-6 py-3 bg-bg-card border border-border-dark rounded-xl transition-all duration-300 hover:bg-primary hover:border-primary hover:text-white hover:-translate-y-0.5">Instagram</a>
+                        <a href="#" class="social-link px-6 py-3 bg-bg-card border border-border-dark rounded-xl transition-all duration-300 hover:bg-primary hover:border-primary hover:text-white hover:-translate-y-0.5">Facebook</a>
+                        <a href="#" class="social-link px-6 py-3 bg-bg-card border border-border-dark rounded-xl transition-all duration-300 hover:bg-primary hover:border-primary hover:text-white hover:-translate-y-0.5">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center pt-8 border-t border-border-dark text-text-muted">
+                <p>&copy; 2025 Barbearia Premium. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll & navbar
+        const navbar = document.querySelector('.navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 50) {
+                navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.5)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .testimonial-card, .gallery-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // CTA button actions
+        const ctaButtons = document.querySelectorAll('.cta-button, .hero-cta');
+
+        ctaButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const phoneNumber = '5511987654321';
+                const message = encodeURIComponent('Olá! Gostaria de agendar um horário.');
+                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+                window.open(whatsappUrl, '_blank');
+            });
+        });
+
+        // Gallery lightbox effect
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                if (img) {
+                    const lightbox = document.createElement('div');
+                    lightbox.className = 'lightbox';
+                    lightbox.innerHTML = `
+                        <div class="lightbox-content">
+                            <span class="lightbox-close">&times;</span>
+                            <img src="${img.src}" alt="${img.alt}">
+                        </div>
+                    `;
+
+                    lightbox.style.cssText = `
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background: rgba(0, 0, 0, 0.95);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        z-index: 10000;
+                        opacity: 0;
+                        transition: opacity 0.3s ease;
+                    `;
+
+                    const content = lightbox.querySelector('.lightbox-content');
+                    content.style.cssText = `
+                        position: relative;
+                        max-width: 90%;
+                        max-height: 90%;
+                    `;
+
+                    const lightboxImg = lightbox.querySelector('img');
+                    lightboxImg.style.cssText = `
+                        max-width: 100%;
+                        max-height: 90vh;
+                        border-radius: 1rem;
+                        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+                    `;
+
+                    const closeBtn = lightbox.querySelector('.lightbox-close');
+                    closeBtn.style.cssText = `
+                        position: absolute;
+                        top: -40px;
+                        right: 0;
+                        font-size: 40px;
+                        color: white;
+                        cursor: pointer;
+                        transition: color 0.3s ease;
+                    `;
+
+                    closeBtn.addEventListener('mouseenter', () => {
+                        closeBtn.style.color = '#DC2626';
+                    });
+
+                    closeBtn.addEventListener('mouseleave', () => {
+                        closeBtn.style.color = 'white';
+                    });
+
+                    document.body.appendChild(lightbox);
+
+                    setTimeout(() => {
+                        lightbox.style.opacity = '1';
+                    }, 10);
+
+                    const closeLightbox = () => {
+                        lightbox.style.opacity = '0';
+                        setTimeout(() => {
+                            document.body.removeChild(lightbox);
+                        }, 300);
+                    };
+
+                    closeBtn.addEventListener('click', closeLightbox);
+                    lightbox.addEventListener('click', (e) => {
+                        if (e.target === lightbox) {
+                            closeLightbox();
+                        }
+                    });
+
+                    document.addEventListener('keydown', (e) => {
+                        if (e.key === 'Escape') {
+                            closeLightbox();
+                        }
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.backgroundPositionY = scrolled * 0.5 + 'px';
+            }
+        });
+
+        // Active navigation highlight
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Loading animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // Testimonials slider
+        const testimonialCards = document.querySelectorAll('.testimonial-card');
+        let currentTestimonial = 0;
+
+        function rotateTestimonials() {
+            testimonialCards.forEach((card, index) => {
+                if (index === currentTestimonial) {
+                    card.style.transform = 'scale(1.05)';
+                    card.style.borderColor = '#DC2626';
+                } else {
+                    card.style.transform = 'scale(1)';
+                    card.style.borderColor = '#262626';
+                }
+            });
+
+            currentTestimonial = (currentTestimonial + 1) % testimonialCards.length;
+        }
+
+        setInterval(rotateTestimonials, 5000);
+
+        // Service cards stagger animation
+        const serviceCards = document.querySelectorAll('.service-card');
+
+        serviceCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // Console branding
+        console.log('%c🔥 Barbearia Premium', 'font-size: 20px; font-weight: bold; color: #DC2626;');
+        console.log('%cSeu Estilo, Nossa Arte', 'font-size: 14px; color: #A3A3A3;');
+
+        // Performance optimization - lazy load images
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src || img.src;
+                        img.classList.add('loaded');
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+    </script>
+</body>
+</html>
